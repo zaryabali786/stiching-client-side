@@ -4,14 +4,14 @@ import { humanizeStatus, statusTone } from '../core/utils/order-status';
 @Component({
   selector: 'app-status-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span [class]="'status-badge tone-' + tone()">{{ text() }}</span>`,
+  template: `<span [class]="'status-badge tone-' + toneClass()">{{ displayText() }}</span>`,
   styles: `:host { display: inline-flex; flex: none; }`,
 })
 export class StatusBadgeComponent {
   readonly status = input.required<string>();
   readonly label = input<string | null | undefined>(null);
-  protected tone = computed(() => statusTone(this.status()));
-  protected text = computed(() => this.label() || humanizeStatus(this.status()));
+  protected toneClass = computed(() => statusTone(this.status()));
+  protected displayText = computed(() => this.label() || humanizeStatus(this.status()));
 }
 
 /** Stable brand colour + initial for an order tile. */
